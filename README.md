@@ -11,7 +11,7 @@ _The name comes as a tribute to the American logician [Frederic Fitch](https://e
 Import the package in your Typst document:
 
 ```typst
-#import "@preview/frederic:0.1.0": *
+#import "@preview/frederic:0.2.0": *
 ```
 
 Then, create proofs using the `proof` function.
@@ -20,7 +20,7 @@ Here's a simple example proving $\neg A$ from $A \rightarrow \neg A$ using the L
 $$ A \rightarrow \neg A \quad \vdash \quad \neg A $$
 
 ```typst
-#import "@preview/frederic:0.1.0": *
+#import "@preview/frederic:0.2.0": *
 
 #proof(
   premise(1, $A -> not A$),
@@ -38,11 +38,11 @@ $$ A \rightarrow \neg A \quad \vdash \quad \neg A $$
 
 The output will look like this:
 
-[![Example 1](docs/assets/example1.svg)](https://github.com/Lipen/typst-fitch/blob/v0.1.0/docs/assets/example1.typ)
+[![Example 1](docs/assets/example1.svg)](https://github.com/Lipen/typst-fitch/blob/v0.2.0/docs/assets/example1.typ)
 
 Another example demonstrating nested subproofs:
 
-[![Example 2](docs/assets/example2.svg)](https://github.com/Lipen/typst-fitch/blob/v0.1.0/docs/assets/example2.typ)
+[![Example 2](docs/assets/example2.svg)](https://github.com/Lipen/typst-fitch/blob/v0.2.0/docs/assets/example2.typ)
 
 ## Usage Guide
 
@@ -55,7 +55,7 @@ A proof consists of:
 3. **Subproofs** (optional): Nested scopes for temporary assumptions
 
 ```typst
-#import "@preview/frederic:0.1.0": *
+#import "@preview/frederic:0.2.0": *
 
 #proof(
   premise(1, $P$),
@@ -72,7 +72,7 @@ Creates a premise (given fact).
 Must appear before other lines in a proof.
 
 ```typst
-#import "@preview/frederic:0.1.0": *
+#import "@preview/frederic:0.2.0": *
 
 #premise(1, $A and B$)
 #premise(2, $A -> C$, rule: "Hypothesis")
@@ -83,7 +83,7 @@ Must appear before other lines in a proof.
 Creates a derivation step (derived conclusion).
 
 ```typst
-#import "@preview/frederic:0.1.0": *
+#import "@preview/frederic:0.2.0": *
 
 #step(3, $C$, rule: "MP 1, 2")
 #step(5, $not A$, rule: [DNE 4])  // Rules can be any Typst content
@@ -94,7 +94,7 @@ Creates a derivation step (derived conclusion).
 Creates an assumption. Must be the first line in a `subproof()`.
 
 ```typst
-#import "@preview/frederic:0.1.0": *
+#import "@preview/frederic:0.2.0": *
 
 #subproof(
   assume(2, $A$),
@@ -108,7 +108,7 @@ Creates an indented scope containing assumptions and steps.
 Can be nested.
 
 ```typst
-#import "@preview/frederic:0.1.0": *
+#import "@preview/frederic:0.2.0": *
 
 // Simple subproof
 #subproof(
@@ -132,7 +132,7 @@ Can be nested.
 Renders the complete proof as a grid with line numbers, scope bars, and justifications.
 
 ```typst
-#import "@preview/frederic:0.1.0": *
+#import "@preview/frederic:0.2.0": *
 
 #proof(
   premise(1, $A$),
@@ -143,7 +143,7 @@ Renders the complete proof as a grid with line numbers, scope bars, and justific
 You can customize styling via optional named parameters.
 
 ```typst
-#import "@preview/frederic:0.1.0": *
+#import "@preview/frederic:0.2.0": *
 
 #proof(
   // Custom styling
@@ -165,7 +165,7 @@ Builds a proof structure without rendering.
 Useful for composing proofs programmatically.
 
 ```typst
-#import "@preview/frederic:0.1.0": *
+#import "@preview/frederic:0.2.0": *
 
 #let my-proof = build-proof(
   premise(1, $A$),
@@ -178,7 +178,7 @@ Useful for composing proofs programmatically.
 Renders a proof structure created with `build-proof()`.
 
 ```typst
-#import "@preview/frederic:0.1.0": *
+#import "@preview/frederic:0.2.0": *
 
 #let my-proof = build-proof(
   premise(1, $A$),
