@@ -7,6 +7,7 @@ using the `Lipen/typst-packages` fork.
 
 - Push access to `Lipen/typst-fitch` and `Lipen/typst-packages`.
 - The `REGISTRY_TOKEN` repository secret in `Lipen/typst-fitch`, with push access to `Lipen/typst-packages`.
+- The `COMMIT_SIGNING_KEY` repository secret containing an SSH private key whose public key is registered as a signing key on the GitHub account matching the release commit author (`lipen00@gmail.com`). `release.yml` signs the registry package commit with it.
 - An authenticated `gh` CLI (optional, for opening the registry PR).
 
 ## Steps

@@ -58,6 +58,19 @@ jobs:
           fetch-depth: 0
           sparse-checkout: ${{ env.PATH_PREFIX }}/${{ env.PKG_NAME }}
 
+      - name: Configure commit signing
+        env:
+          SIGNING_KEY: ${{ secrets.COMMIT_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "${SIGNING_KEY}"
+          printf '%s\n' "${SIGNING_KEY}" > "${RUNNER_TEMP}/ci_signing"
+          chmod 600 "${RUNNER_TEMP}/ci_signing"
+          git config --global gpg.format ssh
+          git config --global gpg.ssh.program ssh-keygen
+          git config --global user.signingkey "${RUNNER_TEMP}/ci_signing"
+          git config --global commit.gpgsign true
+
       - name: Release package
         run: |
           set -euo pipefail
