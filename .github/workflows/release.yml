@@ -49,6 +49,12 @@ jobs:
       - name: Build package
         run: just package out
 
+      - name: Sync registry fork
+        env:
+          GH_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+        run: |
+          gh api --method POST "repos/${REGISTRY_REPO}/merge-upstream" -f branch=main
+
       - name: Checkout package registry
         uses: actions/checkout@v4
         with:

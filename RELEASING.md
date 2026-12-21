@@ -25,7 +25,7 @@ using the `Lipen/typst-packages` fork.
      git switch -c release/<version>
      git push origin release/<version>
      ```
-   Pushing `release/*` triggers `.github/workflows/release.yml`, which runs the tests, verifies that the branch suffix matches the `typst.toml` version, packages the library with `just package out`, and pushes `packages/preview/frederic/<version>` to the `frederic-<version>` branch of `Lipen/typst-packages`.
+   Pushing `release/*` triggers `.github/workflows/release.yml`, which runs the tests, verifies that the branch suffix matches the `typst.toml` version, packages the library with `just package out`, fast-forwards the `Lipen/typst-packages` `main` branch to upstream `typst/packages:main`, and pushes `packages/preview/frederic/<version>` to the `frederic-<version>` branch of `Lipen/typst-packages`.
 
 3. Open a PR to `typst/packages` from `Lipen:frederic-<version>` into `main`:
    ```bash
