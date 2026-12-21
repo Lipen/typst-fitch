@@ -4,6 +4,7 @@ tests
 out
 Justfile
 RELEASING.md
+.gitignore
 
 docs/*
 !docs/*.pdf
