@@ -39,12 +39,15 @@ using the `Lipen/typst-packages` fork.
    ```
    Wait for the registry CI and maintainers to merge it.
 
-4. Merge the release branch back into `master`:
+4. Apply the release bump onto `master` without a merge commit:
    ```bash
+   git switch release/<version>
+   git rebase master
    git switch master
-   git merge release/<version>
+   git merge --ff-only release/<version>
    git push origin master
    ```
+   Keep history linear; do not create a merge commit on `master`.
 
 5. Tag the release and push the tag:
    ```bash
