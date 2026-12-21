@@ -17,7 +17,7 @@ using the `Lipen/typst-packages` fork.
 
 2. Prepare the release branch `<version>` (e.g. `0.2.0`) from `master`:
    - Bump `version` in `typst.toml`.
-   - Update `@preview/frederic:<version>` in `README.md` and `docs/assets/example*.typ`.
+   - Update `@preview/frederic:<version>` imports and `v<version>` links in `README.md`, and imports in `docs/assets/example*.typ`.
    - Run `just ci`.
    - Push the branch:
      ```bash
